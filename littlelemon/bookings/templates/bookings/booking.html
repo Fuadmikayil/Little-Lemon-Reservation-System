@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Little Lemon | Reservations</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fafafa;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background-color: #586b5a;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 {
+      font-family: Georgia, serif;
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    main {
+      padding: 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    h2 {
+      border-bottom: 2px solid #586b5a;
+      padding-bottom: .5rem;
+      color: #2f3b2f;
+    }
+    form {
+      background-color: #fff;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+    form label {
+      display: block;
+      margin-bottom: .3rem;
+      font-weight: bold;
+    }
+    form input, form select {
+      width: 100%;
+      padding: .5rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+    }
+    form button {
+      background-color: #586b5a;
+      color: white;
+      border: none;
+      padding: .7rem 1.5rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    form button:hover {
+      background-color: #475948;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    ul li {
+      padding: .5rem 0;
+      border-bottom: 1px solid #ddd;
+    }
+    footer {
+      background-color: #f2f2f2;
+      padding: 1rem;
+      text-align: center;
+      color: #666;
+      border-top: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🍋 Little Lemon</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Menu</a>
+      <a href="#">Book</a>
+      <a href="#">Reservations</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Make a reservation</h2>
+    <form method="post" id="booking-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Reserve</button>
+    </form>
+
+    <h3>Current Bookings</h3>
+    <ul id="booking-list">
+      <!-- JS ilə dinamik olaraq buraya rezervasiyalar əlavə olunacaq -->
+    </ul>
+  </main>
+
+  <footer>
+    Copyright Little Lemon
+  </footer>
+
+  <!-- JS faylı yüklənir -->
+ <script src="{% static 'js/booking.js' %}"></script>
+
+</body>
+</html>
